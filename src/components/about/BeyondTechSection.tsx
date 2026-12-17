@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { publicPath } from "@/lib/utils";
 import type { ValoPlayerData, ChessPlayerData } from "@/lib/beyondtechsection";
 
@@ -23,6 +23,7 @@ function ChessDotComLogo({ className = "w-4 h-4" }: { className?: string }) {
 }
 
 export function BeyondTechSection({ data, chessData }: { data: ValoPlayerData; chessData: ChessPlayerData }) {
+  const [activeIdx, setActiveIdx] = useState(0);
   const cardRef = useRef<HTMLDivElement>(null);
   const chessCardRef = useRef<HTMLDivElement>(null);
 
@@ -80,11 +81,20 @@ export function BeyondTechSection({ data, chessData }: { data: ValoPlayerData; c
         </motion.p>
       </div>
 
-      {/* Alternating Cards Container (Left, Right...) */}
-      <div className="w-full flex flex-col gap-16 md:gap-20">
-        
-        {/* ── 1. VALORANT (LEFT-ALIGNED) ─────────────────────── */}
-        <div className="w-full flex justify-start">
+      {/* Single-Card Carousel (Valorant -> Chess) */}
+      <div className="relative w-full flex flex-col items-center">
+        <div className="relative w-full flex items-center justify-center">
+          <div className="w-full max-w-2xl">
+            <AnimatePresence mode="wait">
+            {activeIdx === 0 ? (
+              <motion.div
+                key="valorant"
+                initial={{ opacity: 0, x: 60, scale: 0.96 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                exit={{ opacity: 0, x: -60, scale: 0.96 }}
+                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                className="w-full flex justify-center"
+              >
           <div
             ref={cardRef}
             onMouseMove={(e) => {
@@ -99,7 +109,7 @@ export function BeyondTechSection({ data, chessData }: { data: ValoPlayerData; c
             {/* Glass Information Panel */}
             <motion.div
               style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-              className="relative w-full rounded-3xl border border-cyan-400/20 bg-slate-950/60 backdrop-blur-xl p-8 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.6),0_0_35px_rgba(6,182,212,0.12)] overflow-hidden"
+              className="relative w-full min-h-[340px] flex flex-col justify-center rounded-3xl border border-cyan-400/20 bg-slate-950/60 backdrop-blur-xl p-8 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.6),0_0_35px_rgba(6,182,212,0.12)] overflow-hidden"
             >
               <div className="absolute top-0 inset-x-8 h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent pointer-events-none" />
               <div className="absolute -inset-px bg-[radial-gradient(ellipse_at_top_right,rgba(6,182,212,0.15),transparent_60%)] pointer-events-none" />
@@ -175,10 +185,16 @@ export function BeyondTechSection({ data, chessData }: { data: ValoPlayerData; c
               />
             </motion.div>
           </div>
-        </div>
-
-        {/* ── 2. CHESS.COM (RIGHT-ALIGNED, GREEN & WOODEN-BROWN THEME) ─── */}
-        <div className="w-full flex justify-end">
+              </motion.div>
+            ) : (
+              <motion.div
+                key="chess"
+                initial={{ opacity: 0, x: 60, scale: 0.96 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                exit={{ opacity: 0, x: -60, scale: 0.96 }}
+                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                className="w-full flex justify-center"
+              >
           <div
             ref={chessCardRef}
             onMouseMove={(e) => {
@@ -188,12 +204,12 @@ export function BeyondTechSection({ data, chessData }: { data: ValoPlayerData; c
               chessMouseY.set((e.clientY - r.top) / r.height - 0.5);
             }}
             onMouseLeave={() => { chessMouseX.set(0); chessMouseY.set(0); }}
-            className="relative w-full max-w-2xl [perspective:1200px]"
+            className="relative w-full max-w-2xl min-h-[460px] md:min-h-[480px] flex items-center [perspective:1200px]"
           >
             {/* Glass Information Panel */}
             <motion.div
               style={{ rotateX: chessRotateX, rotateY: chessRotateY, transformStyle: "preserve-3d" }}
-              className="relative w-full rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-[#121a14]/90 via-[#181512]/90 to-[#0e1410]/95 backdrop-blur-xl p-8 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.65),0_0_35px_rgba(16,185,129,0.12)] overflow-hidden"
+              className="relative w-full min-h-[340px] flex flex-col justify-center rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-[#121a14]/90 via-[#181512]/90 to-[#0e1410]/95 backdrop-blur-xl p-8 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.65),0_0_35px_rgba(16,185,129,0.12)] overflow-hidden"
             >
               {/* Chessboard subtle edge line */}
               <div className="absolute top-0 inset-x-8 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent pointer-events-none" />
@@ -264,8 +280,36 @@ export function BeyondTechSection({ data, chessData }: { data: ValoPlayerData; c
               </div>
             </motion.div>
           </div>
+              </motion.div>
+            )}
+            </AnimatePresence>
+          </div>
+
+          {/* Right / Next Button */}
+          <button
+            type="button"
+            onClick={() => setActiveIdx((prev) => (prev === 0 ? 1 : 0))}
+            aria-label={activeIdx === 0 ? "Next card" : "Previous card"}
+            className="hidden sm:flex items-center justify-center w-11 h-11 rounded-full border border-white/15 bg-slate-950/70 backdrop-blur-md text-white/80 hover:text-white hover:border-white/40 hover:scale-105 transition-all ml-4 shrink-0 cursor-pointer"
+          >
+            {activeIdx === 0 ? "→" : "←"}
+          </button>
         </div>
 
+        {/* Mobile Button + Dots */}
+        <div className="flex items-center gap-3 mt-8">
+          {[0, 1].map((idx) => (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => setActiveIdx(idx)}
+              aria-label={`Show card ${idx + 1}`}
+              className={`h-2 rounded-full transition-all cursor-pointer ${
+                activeIdx === idx ? "w-8 bg-primary" : "w-2 bg-white/25 hover:bg-white/50"
+              }`}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );
