@@ -25,6 +25,7 @@ function loadState() {
 
 export function MusicPlayer() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [trackIndex, setTrackIndex] = useState(0);
@@ -129,10 +130,21 @@ export function MusicPlayer() {
     setTrackIndex((i) => (i - 1 + TRACKS.length) % TRACKS.length);
   }, []);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleOutsideClick = (e: PointerEvent) => {
+      if (!containerRef.current?.contains(e.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", handleOutsideClick);
+    return () => document.removeEventListener("pointerdown", handleOutsideClick);
+  }, [isOpen]);
+
   const track = TRACKS[trackIndex];
 
   return (
-    <>
+    <div ref={containerRef}>
       {/* Floating Toggle Button */}
       <motion.button
         initial={{ opacity: 0, scale: 0.8 }}
@@ -240,6 +252,6 @@ export function MusicPlayer() {
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </div>
   );
 }

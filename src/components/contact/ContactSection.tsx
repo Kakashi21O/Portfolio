@@ -2,7 +2,9 @@
 
 import { useState, useRef, useCallback, useEffect } from "react";
 import { motion, useMotionValue, useSpring, useTransform, useReducedMotion, AnimatePresence } from "framer-motion";
-import { Send, Mail, CheckCircle, AlertCircle } from "lucide-react";
+import { Send, Mail, CheckCircle, AlertCircle, Download, Eye, Award } from "lucide-react";
+import Link from "next/link";
+import { publicPath } from "@/lib/utils";
 import { siGithub, siX, siDiscord, siInstagram } from "simple-icons";
 import { FaLinkedin } from "react-icons/fa";
 
@@ -163,7 +165,7 @@ function FormCard() {
           y: hasTilt ? liftY : 0,
           borderColor: isHovered ? "rgba(167,139,250,0.3)" : undefined,
         }}
-        className="relative p-6 sm:p-8 rounded-2xl border border-white/8 bg-white/4 backdrop-blur-sm shadow-xl shadow-black/20 transition-all duration-500 hover:bg-white/8"
+        className="relative h-full p-6 sm:p-8 rounded-2xl border border-white/8 bg-white/4 backdrop-blur-sm shadow-xl shadow-black/20 transition-all duration-500 hover:bg-white/8"
       >
         {/* Glimmer */}
         <div
@@ -339,7 +341,7 @@ function SocialCard() {
           y: hasTilt ? liftY : 0,
           borderColor: isHovered ? "rgba(167,139,250,0.3)" : undefined,
         }}
-        className="relative p-6 rounded-2xl border border-white/8 bg-white/4 backdrop-blur-sm shadow-xl shadow-black/20 transition-all duration-500 hover:bg-white/8"
+        className="relative h-full p-6 rounded-2xl border border-white/8 bg-white/4 backdrop-blur-sm shadow-xl shadow-black/20 transition-all duration-500 hover:bg-white/8"
       >
         {/* Glimmer */}
         <div
@@ -460,6 +462,42 @@ export function ContactSection() {
       <div className="w-full grid grid-cols-1 lg:grid-cols-5 gap-8">
         <FormCard />
         <SocialCard />
+      </div>
+
+      {/* Resume & Certificates Quick Actions */}
+      <div className="w-full mt-8 grid grid-cols-1 lg:grid-cols-5 gap-8">
+        <div className="lg:col-span-3 flex items-center justify-between px-6 py-4 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md shadow-lg shadow-black/20">
+          <span className="text-base font-medium text-foreground">Resume</span>
+          <div className="flex items-center gap-3">
+            <a
+              href={publicPath("/resume/Mantu-Yadav-Resume.pdf")}
+              download="Mantu-Yadav-Resume.pdf"
+              aria-label="Download Resume"
+              title="Download Resume"
+              className="p-2.5 rounded-xl border border-white/10 bg-white/5 text-muted-foreground hover:text-foreground hover:bg-white/10 hover:border-white/25 transition-all"
+            >
+              <Download size={18} />
+            </a>
+            <a
+              href={publicPath("/resume/Mantu-Yadav-Resume.pdf")}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View Resume"
+              title="View Resume"
+              className="p-2.5 rounded-xl border border-white/10 bg-white/5 text-muted-foreground hover:text-foreground hover:bg-white/10 hover:border-white/25 transition-all"
+            >
+              <Eye size={18} />
+            </a>
+          </div>
+        </div>
+
+        <Link
+          href="/certificates/"
+          className="lg:col-span-2 flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md shadow-lg shadow-black/20 text-base font-medium text-foreground hover:bg-white/10 hover:border-white/25 transition-all"
+        >
+          <Award size={18} className="text-primary" />
+          <span>Certificates</span>
+        </Link>
       </div>
     </section>
   );
