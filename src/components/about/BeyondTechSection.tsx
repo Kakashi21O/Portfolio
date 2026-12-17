@@ -24,6 +24,7 @@ function ChessDotComLogo({ className = "w-4 h-4" }: { className?: string }) {
 
 export function BeyondTechSection({ data, chessData }: { data: ValoPlayerData; chessData: ChessPlayerData }) {
   const [activeIdx, setActiveIdx] = useState(0);
+  const totalCards = 2;
   const cardRef = useRef<HTMLDivElement>(null);
   const chessCardRef = useRef<HTMLDivElement>(null);
 
@@ -84,7 +85,23 @@ export function BeyondTechSection({ data, chessData }: { data: ValoPlayerData; c
       {/* Single-Card Carousel (Valorant -> Chess) */}
       <div className="relative w-full flex flex-col items-center">
         <div className="relative w-full flex items-center justify-center">
-          <div className="w-full max-w-2xl">
+          {/* Left Empty Click Zone */}
+          <div className="hidden sm:flex flex-1 h-[460px] md:h-[480px] items-center justify-end pr-8 md:pr-12">
+            {activeIdx > 0 && (
+              <button
+                type="button"
+                onClick={() => setActiveIdx((i) => Math.max(0, i - 1))}
+                aria-label="Previous card"
+                className="w-full h-full flex items-center justify-end cursor-pointer group"
+              >
+                <span className="w-14 h-14 rounded-full border border-white/5 bg-slate-950/25 backdrop-blur-md flex items-center justify-center text-xl text-white/40 group-hover:text-white/90 group-hover:border-white/20 group-hover:bg-slate-950/45 group-hover:scale-105 transition-all">
+                  ←
+                </span>
+              </button>
+            )}
+          </div>
+
+          <div className="w-full max-w-2xl shrink-0">
             <AnimatePresence mode="wait">
             {activeIdx === 0 ? (
               <motion.div
@@ -215,9 +232,9 @@ export function BeyondTechSection({ data, chessData }: { data: ValoPlayerData; c
               <div className="absolute top-0 inset-x-8 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent pointer-events-none" />
               <div className="absolute -inset-px bg-[radial-gradient(ellipse_at_top_right,rgba(180,120,70,0.12),transparent_60%)] pointer-events-none" />
 
-              <div className="relative z-10 flex flex-col space-y-6">
+              <div className="relative z-10 flex flex-col justify-between gap-8">
                 {/* Header: Left = CHESS.COM brand | Right = Username + Avatar */}
-                <div className="flex items-center justify-between gap-4">
+                <div className="flex items-center justify-between gap-4 pb-5 border-b border-emerald-500/15">
                   {/* Left: Chess.com logo & label */}
                   <div className="flex items-center gap-2.5">
                     <div className="p-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-[#81b64c]">
@@ -246,9 +263,9 @@ export function BeyondTechSection({ data, chessData }: { data: ValoPlayerData; c
                 </div>
 
                 {/* Rapid & Puzzle Ratings Grid */}
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Rapid Rating */}
-                  <div className="p-3.5 rounded-2xl border border-emerald-500/20 bg-emerald-950/20 backdrop-blur-sm relative group overflow-hidden">
+                  <div className="p-4 sm:p-5 rounded-2xl border border-emerald-500/20 bg-emerald-950/20 backdrop-blur-sm relative group overflow-hidden">
                     <div className="absolute inset-0 bg-emerald-500/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
                     <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-300/60 block mb-1.5">Rapid Rating</span>
                     <div className="flex items-center gap-3">
@@ -263,7 +280,7 @@ export function BeyondTechSection({ data, chessData }: { data: ValoPlayerData; c
                   </div>
 
                   {/* Puzzle Rating */}
-                  <div className="p-3.5 rounded-2xl border border-amber-600/20 bg-amber-950/20 backdrop-blur-sm relative group overflow-hidden">
+                  <div className="p-4 sm:p-5 rounded-2xl border border-amber-600/20 bg-amber-950/20 backdrop-blur-sm relative group overflow-hidden">
                     <div className="absolute inset-0 bg-amber-500/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
                     <span className="text-[10px] font-mono uppercase tracking-wider text-amber-300/60 block mb-1.5">Puzzle Rating</span>
                     <div className="flex items-center gap-3">
@@ -285,15 +302,21 @@ export function BeyondTechSection({ data, chessData }: { data: ValoPlayerData; c
             </AnimatePresence>
           </div>
 
-          {/* Right / Next Button */}
-          <button
-            type="button"
-            onClick={() => setActiveIdx((prev) => (prev === 0 ? 1 : 0))}
-            aria-label={activeIdx === 0 ? "Next card" : "Previous card"}
-            className="hidden sm:flex items-center justify-center w-11 h-11 rounded-full border border-white/15 bg-slate-950/70 backdrop-blur-md text-white/80 hover:text-white hover:border-white/40 hover:scale-105 transition-all ml-4 shrink-0 cursor-pointer"
-          >
-            {activeIdx === 0 ? "→" : "←"}
-          </button>
+          {/* Right Empty Click Zone */}
+          <div className="hidden sm:flex flex-1 h-[460px] md:h-[480px] items-center justify-start pl-8 md:pl-12">
+            {activeIdx < totalCards - 1 && (
+              <button
+                type="button"
+                onClick={() => setActiveIdx((i) => Math.min(totalCards - 1, i + 1))}
+                aria-label="Next card"
+                className="w-full h-full flex items-center justify-start cursor-pointer group"
+              >
+                <span className="w-14 h-14 rounded-full border border-white/5 bg-slate-950/25 backdrop-blur-md flex items-center justify-center text-xl text-white/40 group-hover:text-white/90 group-hover:border-white/20 group-hover:bg-slate-950/45 group-hover:scale-105 transition-all">
+                  →
+                </span>
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Mobile Button + Dots */}
