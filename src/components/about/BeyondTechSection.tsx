@@ -126,10 +126,10 @@ export function BeyondTechSection({ data, chessData }: { data: ValoPlayerData; c
             {/* Glass Information Panel */}
             <motion.div
               style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-              className="relative w-full min-h-[340px] flex flex-col justify-center rounded-3xl border border-cyan-400/20 bg-slate-950/60 backdrop-blur-xl p-8 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.6),0_0_35px_rgba(6,182,212,0.12)] overflow-hidden"
+              className="relative w-full min-h-[340px] flex flex-col justify-center rounded-3xl border border-[#ff4655]/35 bg-[#0f1923]/95 backdrop-blur-xl p-8 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.65),0_0_35px_rgba(255,70,85,0.15)] overflow-hidden"
             >
-              <div className="absolute top-0 inset-x-8 h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent pointer-events-none" />
-              <div className="absolute -inset-px bg-[radial-gradient(ellipse_at_top_right,rgba(6,182,212,0.15),transparent_60%)] pointer-events-none" />
+              <div className="absolute top-0 inset-x-8 h-px bg-gradient-to-r from-transparent via-[#ff4655]/70 to-transparent pointer-events-none" />
+              <div className="absolute -inset-px bg-[radial-gradient(ellipse_at_top_right,rgba(255,70,85,0.18),transparent_60%)] pointer-events-none" />
 
               <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                 <div className="w-full lg:col-span-8 flex flex-col space-y-6">
@@ -146,13 +146,13 @@ export function BeyondTechSection({ data, chessData }: { data: ValoPlayerData; c
 
                     <h3 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white flex items-baseline gap-1">
                       {data.riotId.split("#")[0]}
-                      <span className="text-xl sm:text-2xl font-light text-cyan-400/70">#{data.riotId.split("#")[1]}</span>
+                      <span className="text-xl sm:text-2xl font-light text-[#ff4655]/85">#{data.riotId.split("#")[1]}</span>
                     </h3>
                   </div>
 
                   <div className="grid grid-cols-2 gap-4">
-                    <div className="p-3.5 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm relative group overflow-hidden">
-                      <div className="absolute inset-0 bg-cyan-400/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
+                    <div className="p-3.5 rounded-2xl border border-[#ff4655]/30 bg-[#14222f]/70 backdrop-blur-sm relative group overflow-hidden">
+                      <div className="absolute inset-0 bg-[#ff4655]/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
                       <span className="text-[10px] font-mono uppercase tracking-wider text-white/50 block mb-1.5">Current Rank</span>
                       <div className="flex items-center gap-3">
                         <div className="relative w-11 h-11 flex-shrink-0 drop-shadow-[0_0_12px_rgba(234,179,8,0.35)]">
@@ -160,13 +160,13 @@ export function BeyondTechSection({ data, chessData }: { data: ValoPlayerData; c
                         </div>
                         <div>
                           <div className="text-sm sm:text-base font-bold text-white leading-tight">{data.currentRank}</div>
-                          <div className="text-xs font-mono text-cyan-300 font-medium">{data.rr} RR</div>
+                          <div className="text-xs font-mono text-[#ff4655] font-medium">{data.rr} RR</div>
                         </div>
                       </div>
                     </div>
 
-                    <div className="p-3.5 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm relative group overflow-hidden">
-                      <div className="absolute inset-0 bg-cyan-400/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
+                    <div className="p-3.5 rounded-2xl border border-[#ff4655]/30 bg-[#14222f]/70 backdrop-blur-sm relative group overflow-hidden">
+                      <div className="absolute inset-0 bg-[#ff4655]/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
                       <span className="text-[10px] font-mono uppercase tracking-wider text-white/50 block mb-1.5">Peak Rank</span>
                       <div className="flex items-center gap-3">
                         <div className="relative w-11 h-11 flex-shrink-0 drop-shadow-[0_0_12px_rgba(234,179,8,0.35)]">
