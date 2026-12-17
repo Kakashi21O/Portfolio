@@ -425,6 +425,100 @@ function SocialCard() {
   );
 }
 
+function ResumeCard() {
+  const { ref, isHovered, hasTilt, rotateX, rotateY, liftY, handlePointerMove, handlePointerEnter, handlePointerLeave } = useTilt();
+
+  return (
+    <div className="lg:col-span-3" style={{ perspective: hasTilt ? 1000 : undefined }}>
+      <motion.div
+        ref={ref}
+        onClick={() => window.open(publicPath("/resume/Mantu-Yadav-Resume.pdf"), "_blank", "noopener,noreferrer")}
+        onPointerMove={handlePointerMove}
+        onPointerEnter={handlePointerEnter}
+        onPointerLeave={handlePointerLeave}
+        style={{
+          transformStyle: "preserve-3d",
+          rotateX: hasTilt ? rotateX : 0,
+          rotateY: hasTilt ? rotateY : 0,
+          y: hasTilt ? liftY : 0,
+          borderColor: isHovered ? "rgba(167,139,250,0.3)" : undefined,
+        }}
+        className="group relative overflow-hidden flex items-center justify-between px-6 py-4 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md shadow-lg shadow-black/20 hover:bg-white/10 transition-all duration-300 cursor-pointer"
+      >
+        <div
+          className="absolute inset-0 rounded-2xl pointer-events-none transition-opacity duration-500"
+          style={{
+            opacity: isHovered && hasTilt ? 1 : 0,
+            background: "radial-gradient(circle at var(--glow-x, 50%) var(--glow-y, 50%), rgba(167,139,250,0.14), transparent 60%)",
+          }}
+        />
+        <span className="relative z-10 text-base font-medium text-foreground group-hover:text-primary transition-colors duration-300">Resume</span>
+        <div className="relative z-10 flex items-center gap-3">
+          <a
+            href={publicPath("/resume/Mantu-Yadav-Resume.pdf")}
+            download="Mantu-Yadav-Resume.pdf"
+            onClick={(e) => e.stopPropagation()}
+            aria-label="Download Resume"
+            title="Download Resume"
+            className="p-2.5 rounded-xl border border-white/10 bg-white/5 text-muted-foreground hover:text-foreground hover:bg-white/10 hover:border-white/25 transition-all"
+          >
+            <Download size={18} />
+          </a>
+          <a
+            href={publicPath("/resume/Mantu-Yadav-Resume.pdf")}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            aria-label="View Resume"
+            title="View Resume"
+            className="p-2.5 rounded-xl border border-white/10 bg-white/5 text-muted-foreground hover:text-foreground hover:bg-white/10 hover:border-white/25 transition-all"
+          >
+            <Eye size={18} />
+          </a>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+function CertificatesCard() {
+  const { ref, isHovered, hasTilt, rotateX, rotateY, liftY, handlePointerMove, handlePointerEnter, handlePointerLeave } = useTilt();
+
+  return (
+    <div className="lg:col-span-2" style={{ perspective: hasTilt ? 1000 : undefined }}>
+      <motion.div
+        ref={ref}
+        onPointerMove={handlePointerMove}
+        onPointerEnter={handlePointerEnter}
+        onPointerLeave={handlePointerLeave}
+        style={{
+          transformStyle: "preserve-3d",
+          rotateX: hasTilt ? rotateX : 0,
+          rotateY: hasTilt ? rotateY : 0,
+          y: hasTilt ? liftY : 0,
+          borderColor: isHovered ? "rgba(167,139,250,0.3)" : undefined,
+        }}
+        className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md shadow-lg shadow-black/20 hover:bg-white/10 transition-all duration-300"
+      >
+        <div
+          className="absolute inset-0 rounded-2xl pointer-events-none transition-opacity duration-500"
+          style={{
+            opacity: isHovered && hasTilt ? 1 : 0,
+            background: "radial-gradient(circle at var(--glow-x, 50%) var(--glow-y, 50%), rgba(167,139,250,0.14), transparent 60%)",
+          }}
+        />
+        <Link
+          href="/certificates/"
+          className="relative z-10 flex items-center justify-center gap-2.5 px-6 py-4 text-base font-medium text-foreground"
+        >
+          <Award size={18} className="text-primary group-hover:scale-110 transition-transform duration-300" />
+          <span className="group-hover:text-primary transition-colors duration-300">Certificates</span>
+        </Link>
+      </motion.div>
+    </div>
+  );
+}
+
 export function ContactSection() {
   return (
     <section
@@ -466,38 +560,8 @@ export function ContactSection() {
 
       {/* Resume & Certificates Quick Actions */}
       <div className="w-full mt-8 grid grid-cols-1 lg:grid-cols-5 gap-8">
-        <div className="lg:col-span-3 flex items-center justify-between px-6 py-4 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md shadow-lg shadow-black/20">
-          <span className="text-base font-medium text-foreground">Resume</span>
-          <div className="flex items-center gap-3">
-            <a
-              href={publicPath("/resume/Mantu-Yadav-Resume.pdf")}
-              download="Mantu-Yadav-Resume.pdf"
-              aria-label="Download Resume"
-              title="Download Resume"
-              className="p-2.5 rounded-xl border border-white/10 bg-white/5 text-muted-foreground hover:text-foreground hover:bg-white/10 hover:border-white/25 transition-all"
-            >
-              <Download size={18} />
-            </a>
-            <a
-              href={publicPath("/resume/Mantu-Yadav-Resume.pdf")}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="View Resume"
-              title="View Resume"
-              className="p-2.5 rounded-xl border border-white/10 bg-white/5 text-muted-foreground hover:text-foreground hover:bg-white/10 hover:border-white/25 transition-all"
-            >
-              <Eye size={18} />
-            </a>
-          </div>
-        </div>
-
-        <Link
-          href="/certificates/"
-          className="lg:col-span-2 flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md shadow-lg shadow-black/20 text-base font-medium text-foreground hover:bg-white/10 hover:border-white/25 transition-all"
-        >
-          <Award size={18} className="text-primary" />
-          <span>Certificates</span>
-        </Link>
+        <ResumeCard />
+        <CertificatesCard />
       </div>
     </section>
   );
