@@ -2,7 +2,9 @@
 
 import { useState, useRef, useCallback, useEffect } from "react";
 import { motion, useMotionValue, useSpring, useTransform, useReducedMotion, AnimatePresence } from "framer-motion";
-import { Send, Mail, CheckCircle, AlertCircle } from "lucide-react";
+import { Send, Mail, CheckCircle, AlertCircle, FileText, Award } from "lucide-react";
+import Link from "next/link";
+import { publicPath } from "@/lib/utils";
 import { siGithub, siX, siDiscord, siInstagram } from "simple-icons";
 import { FaLinkedin } from "react-icons/fa";
 
@@ -163,7 +165,7 @@ function FormCard() {
           y: hasTilt ? liftY : 0,
           borderColor: isHovered ? "rgba(167,139,250,0.3)" : undefined,
         }}
-        className="relative p-6 sm:p-8 rounded-2xl border border-white/8 bg-white/4 backdrop-blur-sm shadow-xl shadow-black/20 transition-all duration-500 hover:bg-white/8"
+        className="relative h-full p-6 sm:p-8 rounded-2xl border border-white/8 bg-white/4 backdrop-blur-sm shadow-xl shadow-black/20 transition-all duration-500 hover:bg-white/8"
       >
         {/* Glimmer */}
         <div
@@ -339,7 +341,7 @@ function SocialCard() {
           y: hasTilt ? liftY : 0,
           borderColor: isHovered ? "rgba(167,139,250,0.3)" : undefined,
         }}
-        className="relative p-6 rounded-2xl border border-white/8 bg-white/4 backdrop-blur-sm shadow-xl shadow-black/20 transition-all duration-500 hover:bg-white/8"
+        className="relative h-full p-6 rounded-2xl border border-white/8 bg-white/4 backdrop-blur-sm shadow-xl shadow-black/20 transition-all duration-500 hover:bg-white/8"
       >
         {/* Glimmer */}
         <div
@@ -423,11 +425,89 @@ function SocialCard() {
   );
 }
 
+function ResumeCard() {
+  const { ref, isHovered, hasTilt, rotateX, rotateY, liftY, handlePointerMove, handlePointerEnter, handlePointerLeave } = useTilt();
+
+  return (
+    <div className="lg:col-span-3" style={{ perspective: hasTilt ? 1000 : undefined }}>
+      <motion.div
+        ref={ref}
+        onPointerMove={handlePointerMove}
+        onPointerEnter={handlePointerEnter}
+        onPointerLeave={handlePointerLeave}
+        style={{
+          transformStyle: "preserve-3d",
+          rotateX: hasTilt ? rotateX : 0,
+          rotateY: hasTilt ? rotateY : 0,
+          y: hasTilt ? liftY : 0,
+          borderColor: isHovered ? "rgba(167,139,250,0.3)" : undefined,
+        }}
+        className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md shadow-lg shadow-black/20 hover:bg-white/10 transition-all duration-300"
+      >
+        <div
+          className="absolute inset-0 rounded-2xl pointer-events-none transition-opacity duration-500"
+          style={{
+            opacity: isHovered && hasTilt ? 1 : 0,
+            background: "radial-gradient(circle at var(--glow-x, 50%) var(--glow-y, 50%), rgba(167,139,250,0.14), transparent 60%)",
+          }}
+        />
+        <a
+          href={publicPath("/resume/Mantu-Yadav-Resume.pdf")}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative z-10 flex items-center justify-center gap-2.5 px-6 py-4 text-base font-medium text-foreground"
+        >
+          <FileText size={18} className="text-primary group-hover:scale-110 transition-transform duration-300" />
+          <span className="group-hover:text-primary transition-colors duration-300">Resume</span>
+        </a>
+      </motion.div>
+    </div>
+  );
+}
+
+function CertificatesCard() {
+  const { ref, isHovered, hasTilt, rotateX, rotateY, liftY, handlePointerMove, handlePointerEnter, handlePointerLeave } = useTilt();
+
+  return (
+    <div className="lg:col-span-2" style={{ perspective: hasTilt ? 1000 : undefined }}>
+      <motion.div
+        ref={ref}
+        onPointerMove={handlePointerMove}
+        onPointerEnter={handlePointerEnter}
+        onPointerLeave={handlePointerLeave}
+        style={{
+          transformStyle: "preserve-3d",
+          rotateX: hasTilt ? rotateX : 0,
+          rotateY: hasTilt ? rotateY : 0,
+          y: hasTilt ? liftY : 0,
+          borderColor: isHovered ? "rgba(167,139,250,0.3)" : undefined,
+        }}
+        className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md shadow-lg shadow-black/20 hover:bg-white/10 transition-all duration-300"
+      >
+        <div
+          className="absolute inset-0 rounded-2xl pointer-events-none transition-opacity duration-500"
+          style={{
+            opacity: isHovered && hasTilt ? 1 : 0,
+            background: "radial-gradient(circle at var(--glow-x, 50%) var(--glow-y, 50%), rgba(167,139,250,0.14), transparent 60%)",
+          }}
+        />
+        <Link
+          href="/certificates/"
+          className="relative z-10 flex items-center justify-center gap-2.5 px-6 py-4 text-base font-medium text-foreground"
+        >
+          <Award size={18} className="text-primary group-hover:scale-110 transition-transform duration-300" />
+          <span className="group-hover:text-primary transition-colors duration-300">Certificates</span>
+        </Link>
+      </motion.div>
+    </div>
+  );
+}
+
 export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative w-full min-h-screen py-32 px-6 md:px-12 lg:px-24 max-w-[1400px] mx-auto flex flex-col justify-center items-center overflow-visible"
+      className="relative w-full py-16 md:py-20 px-6 md:px-12 lg:px-24 max-w-[1400px] mx-auto flex flex-col justify-center items-center overflow-visible"
     >
       {/* Ambient glows */}
       <div className="absolute top-40 -right-24 w-[35vw] h-[35vw] max-w-[450px] max-h-[450px] bg-primary/5 rounded-full blur-[130px] pointer-events-none -z-10" />
@@ -436,30 +516,32 @@ export function ContactSection() {
       {/* Section Header */}
       <div className="w-full text-center md:text-left mb-16 md:mb-20">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="flex items-center gap-4 mb-6 justify-center md:justify-start"
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="flex items-center gap-4 mb-5 justify-center md:justify-start"
         >
-          <div className="h-[1px] w-12 bg-primary/50" />
-          <h2 className="text-sm font-mono text-primary uppercase tracking-[0.2em]">Contact</h2>
+          <h2 className="text-xs font-mono text-primary/70 uppercase tracking-[0.25em]">Contact</h2>
         </motion.div>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="text-3xl md:text-5xl lg:text-6xl font-medium tracking-tight text-foreground max-w-3xl leading-tight"
-        >
-          Let&apos;s build something great together.
-        </motion.p>
+        <motion.div
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="h-px bg-gradient-to-r from-primary/40 via-primary/20 to-transparent origin-left max-w-xs mx-auto md:mx-0"
+        />
       </div>
 
       <div className="w-full grid grid-cols-1 lg:grid-cols-5 gap-8">
         <FormCard />
         <SocialCard />
+      </div>
+
+      {/* Resume & Certificates Quick Actions */}
+      <div className="w-full mt-8 grid grid-cols-1 lg:grid-cols-5 gap-8">
+        <ResumeCard />
+        <CertificatesCard />
       </div>
     </section>
   );

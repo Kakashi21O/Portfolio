@@ -54,20 +54,16 @@ export function ProjectsSection() {
       {/* Section Header */}
       <div className="w-full text-center md:text-left mb-12 md:mb-16">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="flex items-center gap-4 mb-6 justify-center md:justify-start"
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="flex items-center gap-4 mb-5 justify-center md:justify-start"
         >
-          <div className="h-[1px] w-12 bg-primary/50" />
           <div className="flex items-center gap-3">
-            <h2 className="text-sm font-mono text-primary uppercase tracking-[0.2em]">
+            <h2 className="text-xs font-mono text-primary/70 uppercase tracking-[0.25em]">
               Projects
             </h2>
-            <span className="text-[10px] font-mono text-muted-foreground/30 tracking-widest">
-              / {String(filteredProjects.length).padStart(2, "0")}
-            </span>
           </div>
           {/* Live status badge — mirrors GitHub section exactly */}
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono border border-primary/20 bg-primary/5 text-primary/80">
@@ -88,24 +84,22 @@ export function ProjectsSection() {
           </span>
         </motion.div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="text-3xl md:text-5xl lg:text-6xl font-medium tracking-tight text-foreground max-w-3xl leading-tight"
-        >
-          Selected Work &amp; Engineering Projects
-        </motion.p>
+        <motion.div
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="h-px bg-gradient-to-r from-primary/40 via-primary/20 to-transparent origin-left max-w-xs mx-auto md:mx-0 mb-5"
+        />
 
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-3 text-sm text-muted-foreground/50 max-w-xl font-mono"
+          className="mt-4 text-xs font-mono text-muted-foreground/40 tracking-widest uppercase"
         >
-          Real systems built from scratch, each with its own engineering story.
+          Real systems built from scratch, each with its own engineering story
         </motion.p>
       </div>
 

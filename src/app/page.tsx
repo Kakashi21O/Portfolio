@@ -1,10 +1,8 @@
 import { HeroSection } from "@/components/hero/HeroSection";
 import { AboutSection } from "@/components/about/AboutSection";
-import { BeyondTechSection } from "@/components/about/BeyondTechSection";
 import { SkillsSection } from "@/components/skills/SkillsSection";
 import { ProjectsSection } from "@/components/projects/ProjectsSection";
 import { GitHubSection } from "@/components/github/GitHubSection";
-import { ResumeSection } from "@/components/resume/ResumeSection";
 import { ContactSection } from "@/components/contact/ContactSection";
 import { FooterSection } from "@/components/footer/FooterSection";
 import { getValoPlayerData, getChessPlayerData } from "@/lib/beyondtechsection";
@@ -22,11 +20,9 @@ export default async function Home() {
       <ProjectsSection />
       <GitHubSection />
       <section id="journey">
-        <AboutSection />
-        <BeyondTechSection data={valoData} chessData={chessData} />
+        <AboutSection data={valoData} chessData={chessData} />
       </section>
       <section id="contact">
-        <ResumeSection />
         <ContactSection />
       </section>
       <FooterSection />

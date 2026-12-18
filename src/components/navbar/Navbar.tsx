@@ -39,12 +39,11 @@ function LocalTime() {
   );
 }
 
-const navLinks = [
+const navLinks: { label: string; href: string; isExternal?: boolean }[] = [
   { label: "Home",         href: "#home" },
   { label: "Skills",       href: "#skills" },
   { label: "Projects",     href: "#projects" },
   { label: "Journey",      href: "#journey" },
-  { label: "Certificates", href: "/certificates/", isExternal: true },
   { label: "Contact",      href: "#contact" },
 ];
 

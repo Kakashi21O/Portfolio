@@ -1,18 +1,18 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Timeline } from "./Timeline";
 import { Avatar } from "./Avatar";
 import { CodeWindow } from "./CodeWindow";
-import { Interests } from "./Interests";
 import { InterestingFacts } from "./InterestingFacts";
+import { BeyondTechSection } from "./BeyondTechSection";
 import { publicPath } from "@/lib/utils";
+import type { ValoPlayerData, ChessPlayerData } from "@/lib/beyondtechsection";
 
-export function AboutSection() {
+export function AboutSection({ data, chessData }: { data: ValoPlayerData; chessData: ChessPlayerData }) {
   return (
     <section 
       id="about" 
-      className="relative w-full min-h-screen py-32 px-6 md:px-12 lg:px-24 max-w-[1400px] mx-auto flex flex-col justify-center items-center overflow-visible"
+      className="relative w-full pt-20 pb-8 px-6 md:px-12 lg:px-24 max-w-[1400px] mx-auto flex flex-col justify-center items-center overflow-visible"
     >
       {/* Ambient Background Glows */}
       <div 
@@ -23,52 +23,48 @@ export function AboutSection() {
       />
 
       {/* Section Introduction */}
-      <div className="w-full text-center md:text-left mb-20 md:mb-32">
+      <div className="w-full text-center md:text-left mb-10 md:mb-12">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="flex items-center gap-4 mb-6 justify-center md:justify-start"
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="flex items-center gap-4 mb-5 justify-center md:justify-start"
         >
-          <div className="h-[1px] w-12 bg-primary/50" />
-          <h2 className="text-sm font-mono text-primary uppercase tracking-[0.2em]">
+          <h2 className="text-xs font-mono text-primary/70 uppercase tracking-[0.25em]">
             About Me
           </h2>
         </motion.div>
-        
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="text-3xl md:text-5xl lg:text-6xl font-medium tracking-tight text-foreground max-w-3xl leading-tight"
-        >
-          My journey into programming started much earlier than I ever expected.
-        </motion.p>
+        <motion.div
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="h-px bg-gradient-to-r from-primary/40 via-primary/20 to-transparent origin-left max-w-xs mx-auto md:mx-0"
+        />
       </div>
 
       {/* Main Layout Grid */}
       <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 relative z-10">
         
-        {/* Left Side: Timeline & Interests */}
-        <div className="lg:col-span-7 flex flex-col space-y-16">
-          <Timeline />
-          <Interests />
-        </div>
-
-        {/* Right Side: Avatar, Code Window & Facts */}
-        <div className="lg:col-span-5 flex flex-col space-y-20 mt-8 lg:mt-0 lg:sticky lg:top-32 self-start pb-32">
-          <div className="flex flex-col items-center relative">
-            <Avatar imagePath={publicPath("/images/avatar.webp")} />
-            <div className="w-full mt-8 transform md:translate-x-6 lg:translate-x-12 z-20">
-              <CodeWindow />
-            </div>
-          </div>
-          
+        {/* Left Side: Facts */}
+        <div className="lg:col-span-7 flex flex-col space-y-8">
           <InterestingFacts />
         </div>
 
+        {/* Right Side: Avatar & Code Window */}
+        <div className="lg:col-span-5 flex flex-col items-center space-y-8">
+          <Avatar imagePath={publicPath("/images/avatar.webp")} />
+          <div className="w-full z-20">
+            <CodeWindow />
+          </div>
+        </div>
+
+      </div>
+
+      {/* Beyond Tech Cards */}
+      <div className="w-full mt-12 relative z-10">
+        <BeyondTechSection data={data} chessData={chessData} />
       </div>
 
     </section>

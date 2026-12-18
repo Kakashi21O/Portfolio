@@ -2,7 +2,7 @@
 
 import { useCallback } from "react";
 import { motion, Variants } from "framer-motion";
-import { Download } from "lucide-react";
+import { Eye } from "lucide-react";
 import { FaGithub, FaLinkedin, FaTwitter, FaEnvelope } from "react-icons/fa";
 import dynamic from "next/dynamic";
 import { AnimatedBackground } from "./AnimatedBackground";
@@ -97,15 +97,6 @@ export function HeroSection() {
             <TypewriterText />
           </motion.div>
 
-          {/* Description */}
-          <motion.p
-            variants={item}
-            className="text-base md:text-lg text-muted-foreground max-w-[520px] mb-10 leading-relaxed"
-          >
-            I build backend systems, automation tools, and AI-powered apps that solve
-            real-world problems. Exploring DevOps, system design, and scalable architecture.
-          </motion.p>
-
           {/* CTA Buttons */}
           <motion.div variants={item} className="flex flex-col sm:flex-row gap-4 mb-10 w-full sm:w-auto">
             <MagneticWrapper>
@@ -120,11 +111,11 @@ export function HeroSection() {
             <MagneticWrapper>
               <a
                 href={publicPath("/resume/Mantu-Yadav-Resume.pdf")}
-                download
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-white/5 px-8 text-sm font-semibold text-foreground backdrop-blur-sm transition-all hover:bg-white/10 hover:border-primary/50 active:scale-[0.98]"
               >
-                <Download className="h-4 w-4 transition-transform group-hover:-translate-y-0.5" />
-                Download Resume
+                View Resume
               </a>
             </MagneticWrapper>
           </motion.div>
