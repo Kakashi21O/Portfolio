@@ -138,7 +138,7 @@ export function GitHubSection() {
           >
             Pinned Repositories
           </motion.h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-4">
             {data.pinnedRepositories.map((repo, index) => (
               <RepositoryCard key={repo.name} repo={repo} index={index} />
             ))}

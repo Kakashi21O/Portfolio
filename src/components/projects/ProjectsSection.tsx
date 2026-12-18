@@ -135,7 +135,7 @@ export function ProjectsSection() {
       </div>
 
       {/* Projects Grid */}
-      <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
+      <div className="w-full grid grid-cols-2 gap-4 md:gap-6 relative z-10">
         <AnimatePresence mode="popLayout">
           {filteredProjects.map((project, index) => (
             <motion.div

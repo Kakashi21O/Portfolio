@@ -12,8 +12,8 @@ function Icosahedron() {
 
   useFrame((state) => {
     if (!meshRef.current) return;
-    const targetX = (state.mouse.x * Math.PI) / 10;
-    const targetY = (state.mouse.y * Math.PI) / 10;
+    const targetX = (state.pointer.x * Math.PI) / 10;
+    const targetY = (state.pointer.y * Math.PI) / 10;
     meshRef.current.rotation.y += 0.05 * (targetX - meshRef.current.rotation.y);
     meshRef.current.rotation.x += 0.05 * (targetY - meshRef.current.rotation.x);
   });
@@ -35,9 +35,8 @@ function Icosahedron() {
 function Fallback2D() {
   return (
     <div className="relative w-[300px] h-[300px] flex items-center justify-center">
-      {/* Glowing orb fallback */}
-      <motion.div 
-        animate={{ 
+      <motion.div
+        animate={{
           scale: [1, 1.05, 1],
           opacity: [0.6, 0.8, 0.6],
         }}
@@ -60,9 +59,18 @@ function Fallback2D() {
 
 export function Hero3DObject() {
   return (
-    <div className="w-full h-[400px] sm:h-[500px] lg:h-[600px] flex items-center justify-center" style={{ contentVisibility: "auto" }}>
+    <div
+      className="w-full h-[380px] sm:h-[420px] lg:h-[580px] flex items-center justify-center"
+      style={{ contentVisibility: "auto" }}
+    >
       <ErrorBoundary fallback={<Fallback2D />}>
-        <Canvas camera={{ position: [0, 0, 5], fov: 45 }} frameloop="always">
+        <Canvas
+          dpr={[1, 1.5]}
+          camera={{ position: [0, 0, 5], fov: 45 }}
+          frameloop="always"
+          gl={{ antialias: true, alpha: true }}
+          style={{ background: "transparent" }}
+        >
           <Icosahedron />
         </Canvas>
       </ErrorBoundary>

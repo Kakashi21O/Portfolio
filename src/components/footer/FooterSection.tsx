@@ -44,7 +44,7 @@ export function FooterSection() {
   return (
     <footer className="relative w-full border-t border-white/5 bg-white/2 backdrop-blur-sm">
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-24 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-8">
           {/* Brand */}
           <div className="lg:col-span-1">
             <button

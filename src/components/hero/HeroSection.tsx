@@ -16,7 +16,7 @@ const Hero3DObject = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="w-full h-[400px] sm:h-[500px] lg:h-[600px] flex items-center justify-center" />
+      <div className="w-full h-[380px] sm:h-[420px] lg:h-[580px] flex items-center justify-center" />
     ),
   }
 );
@@ -50,28 +50,21 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-screen w-full flex items-center justify-center overflow-hidden"
+      className="relative min-h-screen w-full flex items-start sm:items-center justify-center overflow-hidden"
     >
       <AnimatedBackground />
 
-      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-5 sm:px-8 md:px-12 pt-14 pb-12 sm:pt-16 md:pt-20 lg:py-0 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-16 items-center">
 
         {/* ── Left: Content ── */}
         <motion.div
           variants={container}
           initial="hidden"
           animate="visible"
-          className="flex flex-col items-center text-center lg:items-start lg:text-left max-md:pt-0 pt-24 lg:pt-0 order-2 lg:order-1"
+          className="flex flex-col items-center text-center lg:items-start lg:text-left order-1"
         >
-          {/* Mobile Logo */}
-          {isMobile && (
-            <div className="text-xl font-bold tracking-widest text-foreground mb-6">
-              MY
-            </div>
-          )}
-
           {/* Greeting chip */}
-          <motion.div variants={item} className="mb-4">
+          <motion.div variants={item} className="mb-5 sm:mb-4">
             <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary backdrop-blur-sm">
               <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />
               Available for hire
@@ -81,12 +74,12 @@ export function HeroSection() {
           {/* Name */}
           <motion.h1
             variants={item}
-            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tight mb-3 leading-[1.05]"
+            className="text-[clamp(4.25rem,18vw,6.5rem)] md:text-7xl lg:text-8xl font-extrabold tracking-tight mt-2 mb-6 leading-[1.08]"
           >
             <span className="bg-gradient-to-br from-white via-white/90 to-primary/60 bg-clip-text text-transparent">
               Mantu
-            </span>
-            <br />
+            </span>{" "}
+            <br className="hidden lg:block" />
             <span className="bg-gradient-to-br from-primary via-primary/80 to-white/60 bg-clip-text text-transparent">
               Yadav
             </span>
@@ -97,12 +90,22 @@ export function HeroSection() {
             <TypewriterText />
           </motion.div>
 
+          {/* Mobile 3D Visual (between description and CTAs) */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.85 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0.2, type: "spring", stiffness: 80 }}
+            className="lg:hidden w-full mb-6"
+          >
+            <Hero3DObject />
+          </motion.div>
+
           {/* CTA Buttons */}
-          <motion.div variants={item} className="flex flex-col sm:flex-row gap-4 mb-10 w-full sm:w-auto">
+          <motion.div variants={item} className="flex flex-wrap justify-center lg:justify-start gap-3 sm:gap-4 mb-8 sm:mb-10">
             <MagneticWrapper>
               <button
                 onClick={scrollToProjects}
-                className="group relative inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-8 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:shadow-primary/40 hover:scale-[1.03] active:scale-[0.98]"
+                className="group relative inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 sm:px-8 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:shadow-primary/40 hover:scale-[1.03] active:scale-[0.98]"
               >
                 View Projects
                 <span className="absolute inset-0 rounded-full ring-1 ring-primary/50" />
@@ -113,7 +116,7 @@ export function HeroSection() {
                 href={publicPath("/resume/Mantu-Yadav-Resume.pdf")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-white/5 px-8 text-sm font-semibold text-foreground backdrop-blur-sm transition-all hover:bg-white/10 hover:border-primary/50 active:scale-[0.98]"
+                className="group inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-white/5 px-6 sm:px-8 text-sm font-semibold text-foreground backdrop-blur-sm transition-all hover:bg-white/10 hover:border-primary/50 active:scale-[0.98]"
               >
                 View Resume
               </a>
@@ -138,17 +141,15 @@ export function HeroSection() {
           </motion.div>
         </motion.div>
 
-        {/* ── Right: 3D Visual ── */}
-        {isMobile === false && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, delay: 0.4, type: "spring", stiffness: 80 }}
-            className="order-1 lg:order-2 flex justify-center w-full"
-          >
-            <Hero3DObject />
-          </motion.div>
-        )}
+        {/* ── Right: 3D Visual (Desktop) ── */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.85 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.2, delay: 0.2, type: "spring", stiffness: 80 }}
+          className="hidden lg:flex order-2 justify-center w-full"
+        >
+          <Hero3DObject />
+        </motion.div>
       </div>
 
       {/* Scroll indicator - hidden on mobile via CSS */}
