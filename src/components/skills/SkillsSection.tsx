@@ -70,7 +70,7 @@ const SectionHeader = memo(function SectionHeader() {
 const CoreExpertise = memo(function CoreExpertise() {
   return (
     <div className="w-full">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="grid grid-cols-2 gap-4 md:gap-5">
         {expertiseAreas.map((area, i) => (
           <ExpertiseCard key={area.id} area={area} index={i} />
         ))}

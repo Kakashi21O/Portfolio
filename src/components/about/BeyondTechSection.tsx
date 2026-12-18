@@ -244,7 +244,7 @@ export function BeyondTechSection({ data, chessData }: { data: ValoPlayerData; c
                 </div>
 
                 {/* Rapid & Puzzle Ratings Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-2 gap-4">
                   {/* Rapid Rating */}
                   <div className="p-4 sm:p-5 rounded-2xl border border-emerald-500/20 bg-emerald-950/20 backdrop-blur-sm relative group overflow-hidden">
                     <div className="absolute inset-0 bg-emerald-500/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />

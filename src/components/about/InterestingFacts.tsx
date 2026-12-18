@@ -48,7 +48,7 @@ export function InterestingFacts() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+          className="grid grid-cols-2 gap-4"
         >
           {factsData.map((fact) => (
             <motion.div key={fact.id} variants={itemVariants} className="group h-full cursor-default">

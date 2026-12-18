@@ -47,7 +47,7 @@ export function TypewriterText() {
   }, [text, isDeleting, roleIndex]);
 
   return (
-    <div className="flex items-center text-xl sm:text-2xl font-medium text-muted-foreground h-8">
+    <div className="flex items-center text-[clamp(1.625rem,7vw,2.25rem)] sm:text-3xl font-medium text-muted-foreground h-10 sm:h-11">
       <span className="inline-block">{text}</span>
       <motion.span
         animate={{ opacity: [1, 0] }}
