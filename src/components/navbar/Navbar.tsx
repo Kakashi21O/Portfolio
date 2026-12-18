@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { cn, publicPath } from "@/lib/utils";
@@ -51,6 +51,7 @@ export function Navbar({ minimal = false }: { minimal?: boolean }) {
   const [scrolled, setScrolled]     = useState(false);
   const [menuOpen, setMenuOpen]     = useState(false);
   const [activeSection, setActive]  = useState("home");
+  const menuRef                     = useRef<HTMLDivElement | null>(null);
   const { setCursorState }          = useCursor();
 
   // Transparent → Glass on scroll
@@ -81,6 +82,21 @@ export function Navbar({ minimal = false }: { minimal?: boolean }) {
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
+
+  // Auto-close mobile menu on scroll or outside click
+  useEffect(() => {
+    if (!menuOpen) return;
+    const close = () => setMenuOpen(false);
+    const onPointerDown = (e: PointerEvent) => {
+      if (!menuRef.current?.contains(e.target as Node)) close();
+    };
+    window.addEventListener("scroll", close, { passive: true });
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("scroll", close);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [menuOpen]);
 
   const scrollTo = (href: string) => {
     const id = href.replace("#", "");
@@ -207,60 +223,65 @@ export function Navbar({ minimal = false }: { minimal?: boolean }) {
         </div>
       </motion.header>
 
-      {/* Mobile Menu */}
-      <div className="max-md:hidden">
+      {/* Mobile Floating Menu Button + Drawer */}
+      <div ref={menuRef} className="md:hidden">
+        <AnimatePresence>
+          {(scrolled || menuOpen) && (
+            <motion.button
+              initial={{ opacity: 0, scale: 0.8, y: -10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.8, y: -10 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              onClick={() => setMenuOpen((p) => !p)}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              className="fixed top-5 right-5 z-50 w-10 h-10 rounded-full border border-white/15 bg-background/80 backdrop-blur-xl shadow-lg shadow-black/20 flex items-center justify-center text-foreground hover:border-primary/50 transition-colors"
+            >
+              {menuOpen ? <X size={18} /> : <Menu size={18} />}
+            </motion.button>
+          )}
+        </AnimatePresence>
+
         <AnimatePresence>
           {menuOpen && (
             <motion.div
               key="mobile-menu"
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
+              initial={{ opacity: 0, y: -10, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -10, scale: 0.96 }}
               transition={{ duration: 0.2 }}
-              className="fixed inset-x-0 top-[72px] z-40 md:hidden bg-background/80 backdrop-blur-xl border-b border-border/50 shadow-xl"
-          >
-            <nav className="flex flex-col items-center gap-1 py-6 px-6">
-              {navLinks.map((link) => {
-                if (link.isExternal) {
+              className="fixed right-5 top-[68px] w-48 z-40 rounded-2xl bg-background/95 backdrop-blur-xl border border-white/10 shadow-2xl p-2"
+            >
+              <nav className="flex flex-col gap-1">
+                {navLinks.map((link) => {
+                  if (link.isExternal) {
+                    return (
+                      <a
+                        key={link.label}
+                        href={publicPath(link.href)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setMenuOpen(false)}
+                        className="w-full text-left py-2.5 px-4 rounded-xl text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors"
+                      >
+                        {link.label}
+                      </a>
+                    );
+                  }
+
                   return (
-                    <a
+                    <button
                       key={link.label}
-                      href={publicPath(link.href)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => setMenuOpen(false)}
-                      className="w-full text-center py-3 text-base font-medium text-muted-foreground hover:text-foreground transition-colors"
+                      onClick={() => scrollTo(link.href)}
+                      className="w-full text-left py-2.5 px-4 rounded-xl text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors"
                     >
                       {link.label}
-                    </a>
+                    </button>
                   );
-                }
-
-                return (
-                  <button
-                    key={link.label}
-                    onClick={() => scrollTo(link.href)}
-                    className="w-full text-center py-3 text-base font-medium text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    {link.label}
-                  </button>
-                );
-              })}
-              <motion.div
-                initial={false}
-                animate={{
-                  opacity: activeSection === "home" ? 1 : 0,
-                  pointerEvents: activeSection === "home" ? "auto" : "none",
-                }}
-                transition={{ duration: 0.3 }}
-                className="mt-4 flex items-center gap-2.5 px-4 py-2 rounded-full bg-transparent"
-              >
-                <LocalTime />
-              </motion.div>
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                })}
+              </nav>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </>
   );

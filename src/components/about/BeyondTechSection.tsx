@@ -96,12 +96,12 @@ export function BeyondTechSection({ data, chessData }: { data: ValoPlayerData; c
               mouseY.set((e.clientY - r.top) / r.height - 0.5);
             }}
             onMouseLeave={() => { mouseX.set(0); mouseY.set(0); }}
-            className="relative w-full max-w-2xl min-h-[460px] md:min-h-[480px] flex items-center [perspective:1200px]"
+            className="relative w-full max-w-2xl min-h-[380px] md:min-h-[480px] flex items-center [perspective:1200px]"
           >
             {/* Glass Information Panel */}
             <motion.div
               style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-              className="relative w-full min-h-[340px] flex flex-col justify-center rounded-3xl border border-[#ff4655]/35 bg-[#0f1923]/95 backdrop-blur-xl p-8 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.65),0_0_35px_rgba(255,70,85,0.15)] overflow-hidden"
+              className="relative w-full min-h-[290px] sm:min-h-[340px] flex flex-col justify-center rounded-3xl border border-[#ff4655]/35 bg-[#0f1923]/95 backdrop-blur-xl p-5 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.65),0_0_35px_rgba(255,70,85,0.15)] overflow-hidden"
             >
               <div className="absolute top-0 inset-x-8 h-px bg-gradient-to-r from-transparent via-[#ff4655]/70 to-transparent pointer-events-none" />
               <div className="absolute -inset-px bg-[radial-gradient(ellipse_at_top_right,rgba(255,70,85,0.18),transparent_60%)] pointer-events-none" />
@@ -202,12 +202,12 @@ export function BeyondTechSection({ data, chessData }: { data: ValoPlayerData; c
               chessMouseY.set((e.clientY - r.top) / r.height - 0.5);
             }}
             onMouseLeave={() => { chessMouseX.set(0); chessMouseY.set(0); }}
-            className="relative w-full max-w-2xl min-h-[460px] md:min-h-[480px] flex items-center [perspective:1200px]"
+            className="relative w-full max-w-2xl min-h-[380px] md:min-h-[480px] flex items-center [perspective:1200px]"
           >
             {/* Glass Information Panel */}
             <motion.div
               style={{ rotateX: chessRotateX, rotateY: chessRotateY, transformStyle: "preserve-3d" }}
-              className="relative w-full min-h-[340px] flex flex-col justify-center rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-[#121a14]/90 via-[#181512]/90 to-[#0e1410]/95 backdrop-blur-xl p-8 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.65),0_0_35px_rgba(16,185,129,0.12)] overflow-hidden"
+              className="relative w-full min-h-[290px] sm:min-h-[340px] flex flex-col justify-center rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-[#121a14]/90 via-[#181512]/90 to-[#0e1410]/95 backdrop-blur-xl p-5 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.65),0_0_35px_rgba(16,185,129,0.12)] overflow-hidden"
             >
               {/* Chessboard subtle edge line */}
               <div className="absolute top-0 inset-x-8 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent pointer-events-none" />

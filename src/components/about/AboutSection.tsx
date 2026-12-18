@@ -12,7 +12,7 @@ export function AboutSection({ data, chessData }: { data: ValoPlayerData; chessD
   return (
     <section 
       id="about" 
-      className="relative w-full pt-20 pb-8 px-6 md:px-12 lg:px-24 max-w-[1400px] mx-auto flex flex-col justify-center items-center overflow-visible"
+      className="relative w-full pt-16 sm:pt-20 pb-8 px-8 sm:px-6 md:px-12 lg:px-24 max-w-[1400px] mx-auto flex flex-col justify-center items-center overflow-visible"
     >
       {/* Ambient Background Glows */}
       <div 

@@ -165,7 +165,7 @@ function FormCard() {
           y: hasTilt ? liftY : 0,
           borderColor: isHovered ? "rgba(167,139,250,0.3)" : undefined,
         }}
-        className="relative h-full p-6 sm:p-8 rounded-2xl border border-white/8 bg-white/4 backdrop-blur-sm shadow-xl shadow-black/20 transition-all duration-500 hover:bg-white/8"
+        className="relative h-full p-4 sm:p-8 rounded-2xl border border-white/8 bg-white/4 backdrop-blur-sm shadow-xl shadow-black/20 transition-all duration-500 hover:bg-white/8"
       >
         {/* Glimmer */}
         <div
@@ -341,7 +341,7 @@ function SocialCard() {
           y: hasTilt ? liftY : 0,
           borderColor: isHovered ? "rgba(167,139,250,0.3)" : undefined,
         }}
-        className="relative h-full p-6 rounded-2xl border border-white/8 bg-white/4 backdrop-blur-sm shadow-xl shadow-black/20 transition-all duration-500 hover:bg-white/8"
+        className="relative h-full p-4 sm:p-6 rounded-2xl border border-white/8 bg-white/4 backdrop-blur-sm shadow-xl shadow-black/20 transition-all duration-500 hover:bg-white/8"
       >
         {/* Glimmer */}
         <div
@@ -455,7 +455,7 @@ function ResumeCard() {
           href={publicPath("/resume/Mantu-Yadav-Resume.pdf")}
           target="_blank"
           rel="noopener noreferrer"
-          className="relative z-10 flex items-center justify-center gap-2.5 px-6 py-4 text-base font-medium text-foreground"
+          className="relative z-10 flex items-center justify-center gap-2.5 px-4 py-3 sm:px-6 sm:py-4 text-sm sm:text-base font-medium text-foreground"
         >
           <FileText size={18} className="text-primary group-hover:scale-110 transition-transform duration-300" />
           <span className="group-hover:text-primary transition-colors duration-300">Resume</span>
@@ -493,7 +493,7 @@ function CertificatesCard() {
         />
         <Link
           href="/certificates/"
-          className="relative z-10 flex items-center justify-center gap-2.5 px-6 py-4 text-base font-medium text-foreground"
+          className="relative z-10 flex items-center justify-center gap-2.5 px-4 py-3 sm:px-6 sm:py-4 text-sm sm:text-base font-medium text-foreground"
         >
           <Award size={18} className="text-primary group-hover:scale-110 transition-transform duration-300" />
           <span className="group-hover:text-primary transition-colors duration-300">Certificates</span>
@@ -507,7 +507,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative w-full py-16 md:py-20 px-6 md:px-12 lg:px-24 max-w-[1400px] mx-auto flex flex-col justify-center items-center overflow-visible"
+      className="relative w-full py-16 md:py-20 px-8 sm:px-6 md:px-12 lg:px-24 max-w-[1400px] mx-auto flex flex-col justify-center items-center overflow-visible"
     >
       {/* Ambient glows */}
       <div className="absolute top-40 -right-24 w-[35vw] h-[35vw] max-w-[450px] max-h-[450px] bg-primary/5 rounded-full blur-[130px] pointer-events-none -z-10" />
