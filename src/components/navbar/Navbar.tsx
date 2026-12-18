@@ -225,21 +225,13 @@ export function Navbar({ minimal = false }: { minimal?: boolean }) {
 
       {/* Mobile Floating Menu Button + Drawer */}
       <div ref={menuRef} className="md:hidden">
-        <AnimatePresence>
-          {(scrolled || menuOpen) && (
-            <motion.button
-              initial={{ opacity: 0, scale: 0.8, y: -10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.8, y: -10 }}
-              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              onClick={() => setMenuOpen((p) => !p)}
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              className="fixed top-5 right-5 z-50 w-10 h-10 rounded-full border border-white/15 bg-background/80 backdrop-blur-xl shadow-lg shadow-black/20 flex items-center justify-center text-foreground hover:border-primary/50 transition-colors"
-            >
-              {menuOpen ? <X size={18} /> : <Menu size={18} />}
-            </motion.button>
-          )}
-        </AnimatePresence>
+        <button
+          onClick={() => setMenuOpen((p) => !p)}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          className="fixed top-5 right-5 z-50 w-10 h-10 rounded-full border border-white/15 bg-background/80 backdrop-blur-xl shadow-lg shadow-black/20 flex items-center justify-center text-foreground hover:border-primary/50 transition-colors"
+        >
+          {menuOpen ? <X size={18} /> : <Menu size={18} />}
+        </button>
 
         <AnimatePresence>
           {menuOpen && (
