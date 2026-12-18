@@ -1,6 +1,5 @@
 import { HeroSection } from "@/components/hero/HeroSection";
 import { AboutSection } from "@/components/about/AboutSection";
-import { BeyondTechSection } from "@/components/about/BeyondTechSection";
 import { SkillsSection } from "@/components/skills/SkillsSection";
 import { ProjectsSection } from "@/components/projects/ProjectsSection";
 import { GitHubSection } from "@/components/github/GitHubSection";
@@ -21,8 +20,7 @@ export default async function Home() {
       <ProjectsSection />
       <GitHubSection />
       <section id="journey">
-        <AboutSection />
-        <BeyondTechSection data={valoData} chessData={chessData} />
+        <AboutSection data={valoData} chessData={chessData} />
       </section>
       <section id="contact">
         <ContactSection />

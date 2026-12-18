@@ -56,14 +56,13 @@ export function GitHubSection() {
       {/* Section Header */}
       <div className="w-full text-center md:text-left mb-16 md:mb-20">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="flex items-center gap-4 mb-6 justify-center md:justify-start"
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="flex items-center gap-4 mb-5 justify-center md:justify-start"
         >
-          <div className="h-[1px] w-12 bg-accent/50" />
-          <h2 className="text-sm font-mono text-accent uppercase tracking-[0.2em]">
+          <h2 className="text-xs font-mono text-primary/70 uppercase tracking-[0.25em]">
             GitHub
           </h2>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono border border-accent/20 bg-accent/5 text-accent/80">
@@ -83,16 +82,13 @@ export function GitHubSection() {
               : "Cached"}
           </span>
         </motion.div>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="text-3xl md:text-5xl lg:text-6xl font-medium tracking-tight text-foreground max-w-3xl leading-tight"
-        >
-          Open source contributions and active development.
-        </motion.p>
+        <motion.div
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="h-px bg-gradient-to-r from-primary/40 via-primary/20 to-transparent origin-left max-w-xs mx-auto md:mx-0"
+        />
       </div>
 
       {/* Stats Grid */}

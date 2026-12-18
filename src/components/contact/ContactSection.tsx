@@ -2,7 +2,7 @@
 
 import { useState, useRef, useCallback, useEffect } from "react";
 import { motion, useMotionValue, useSpring, useTransform, useReducedMotion, AnimatePresence } from "framer-motion";
-import { Send, Mail, CheckCircle, AlertCircle, Download, Eye, Award } from "lucide-react";
+import { Send, Mail, CheckCircle, AlertCircle, FileText, Award } from "lucide-react";
 import Link from "next/link";
 import { publicPath } from "@/lib/utils";
 import { siGithub, siX, siDiscord, siInstagram } from "simple-icons";
@@ -432,7 +432,6 @@ function ResumeCard() {
     <div className="lg:col-span-3" style={{ perspective: hasTilt ? 1000 : undefined }}>
       <motion.div
         ref={ref}
-        onClick={() => window.open(publicPath("/resume/Mantu-Yadav-Resume.pdf"), "_blank", "noopener,noreferrer")}
         onPointerMove={handlePointerMove}
         onPointerEnter={handlePointerEnter}
         onPointerLeave={handlePointerLeave}
@@ -443,7 +442,7 @@ function ResumeCard() {
           y: hasTilt ? liftY : 0,
           borderColor: isHovered ? "rgba(167,139,250,0.3)" : undefined,
         }}
-        className="group relative overflow-hidden flex items-center justify-between px-6 py-4 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md shadow-lg shadow-black/20 hover:bg-white/10 transition-all duration-300 cursor-pointer"
+        className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md shadow-lg shadow-black/20 hover:bg-white/10 transition-all duration-300"
       >
         <div
           className="absolute inset-0 rounded-2xl pointer-events-none transition-opacity duration-500"
@@ -452,30 +451,15 @@ function ResumeCard() {
             background: "radial-gradient(circle at var(--glow-x, 50%) var(--glow-y, 50%), rgba(167,139,250,0.14), transparent 60%)",
           }}
         />
-        <span className="relative z-10 text-base font-medium text-foreground group-hover:text-primary transition-colors duration-300">Resume</span>
-        <div className="relative z-10 flex items-center gap-3">
-          <a
-            href={publicPath("/resume/Mantu-Yadav-Resume.pdf")}
-            download="Mantu-Yadav-Resume.pdf"
-            onClick={(e) => e.stopPropagation()}
-            aria-label="Download Resume"
-            title="Download Resume"
-            className="p-2.5 rounded-xl border border-white/10 bg-white/5 text-muted-foreground hover:text-foreground hover:bg-white/10 hover:border-white/25 transition-all"
-          >
-            <Download size={18} />
-          </a>
-          <a
-            href={publicPath("/resume/Mantu-Yadav-Resume.pdf")}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            aria-label="View Resume"
-            title="View Resume"
-            className="p-2.5 rounded-xl border border-white/10 bg-white/5 text-muted-foreground hover:text-foreground hover:bg-white/10 hover:border-white/25 transition-all"
-          >
-            <Eye size={18} />
-          </a>
-        </div>
+        <a
+          href={publicPath("/resume/Mantu-Yadav-Resume.pdf")}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative z-10 flex items-center justify-center gap-2.5 px-6 py-4 text-base font-medium text-foreground"
+        >
+          <FileText size={18} className="text-primary group-hover:scale-110 transition-transform duration-300" />
+          <span className="group-hover:text-primary transition-colors duration-300">Resume</span>
+        </a>
       </motion.div>
     </div>
   );
@@ -523,7 +507,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative w-full min-h-screen py-32 px-6 md:px-12 lg:px-24 max-w-[1400px] mx-auto flex flex-col justify-center items-center overflow-visible"
+      className="relative w-full py-16 md:py-20 px-6 md:px-12 lg:px-24 max-w-[1400px] mx-auto flex flex-col justify-center items-center overflow-visible"
     >
       {/* Ambient glows */}
       <div className="absolute top-40 -right-24 w-[35vw] h-[35vw] max-w-[450px] max-h-[450px] bg-primary/5 rounded-full blur-[130px] pointer-events-none -z-10" />
@@ -532,25 +516,21 @@ export function ContactSection() {
       {/* Section Header */}
       <div className="w-full text-center md:text-left mb-16 md:mb-20">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="flex items-center gap-4 mb-6 justify-center md:justify-start"
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="flex items-center gap-4 mb-5 justify-center md:justify-start"
         >
-          <div className="h-[1px] w-12 bg-primary/50" />
-          <h2 className="text-sm font-mono text-primary uppercase tracking-[0.2em]">Contact</h2>
+          <h2 className="text-xs font-mono text-primary/70 uppercase tracking-[0.25em]">Contact</h2>
         </motion.div>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="text-3xl md:text-5xl lg:text-6xl font-medium tracking-tight text-foreground max-w-3xl leading-tight"
-        >
-          Let&apos;s build something great together.
-        </motion.p>
+        <motion.div
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="h-px bg-gradient-to-r from-primary/40 via-primary/20 to-transparent origin-left max-w-xs mx-auto md:mx-0"
+        />
       </div>
 
       <div className="w-full grid grid-cols-1 lg:grid-cols-5 gap-8">

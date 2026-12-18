@@ -49,38 +49,7 @@ export function BeyondTechSection({ data, chessData }: { data: ValoPlayerData; c
   const kakashiY = useTransform(chessSmoothY, [-0.5, 0.5], [-12, 12]);
 
   return (
-    <section
-      id="beyond-tech"
-      className="relative w-full py-32 px-6 md:px-12 lg:px-24 max-w-[1400px] mx-auto flex flex-col justify-center items-center overflow-visible select-none"
-    >
-      {/* Ambient Background Glows */}
-      <div className="absolute top-20 -right-20 w-[35vw] h-[35vw] max-w-[450px] max-h-[450px] bg-primary/5 rounded-full blur-[130px] pointer-events-none -z-10" />
-      <div className="absolute bottom-20 -left-20 w-[30vw] h-[30vw] max-w-[400px] max-h-[400px] bg-accent/5 rounded-full blur-[110px] pointer-events-none -z-10" />
-
-      {/* Section Header */}
-      <div className="w-full text-center md:text-left mb-16">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="flex items-center gap-4 mb-6 justify-center md:justify-start"
-        >
-          <div className="h-[1px] w-12 bg-primary/50" />
-          <h2 className="text-sm font-mono text-primary uppercase tracking-[0.2em]">
-            Beyond Tech
-          </h2>
-        </motion.div>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="text-3xl md:text-5xl lg:text-6xl font-medium tracking-tight text-foreground max-w-3xl leading-tight"
-        >
-          Life outside the terminal.
-        </motion.p>
-      </div>
+    <div className="relative w-full flex flex-col justify-center items-center overflow-visible select-none">
 
       {/* Single-Card Carousel (Valorant -> Chess) */}
       <div className="relative w-full flex flex-col items-center">
@@ -94,7 +63,7 @@ export function BeyondTechSection({ data, chessData }: { data: ValoPlayerData; c
                 aria-label="Previous card"
                 className="w-full h-full flex items-center justify-end cursor-pointer group"
               >
-                <span className="w-14 h-14 rounded-full border border-white/5 bg-slate-950/25 backdrop-blur-md flex items-center justify-center text-xl text-white/40 group-hover:text-white/90 group-hover:border-white/20 group-hover:bg-slate-950/45 group-hover:scale-105 transition-all">
+                <span className="text-2xl text-white/35 group-hover:text-white/90 group-hover:-translate-x-1 transition-all">
                   ←
                 </span>
               </button>
@@ -106,11 +75,17 @@ export function BeyondTechSection({ data, chessData }: { data: ValoPlayerData; c
             {activeIdx === 0 ? (
               <motion.div
                 key="valorant"
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.2}
+                onDragEnd={(_, info) => {
+                  if (info.offset.x < -50) setActiveIdx((i) => Math.min(totalCards - 1, i + 1));
+                }}
                 initial={{ opacity: 0, x: 60, scale: 0.96 }}
                 animate={{ opacity: 1, x: 0, scale: 1 }}
                 exit={{ opacity: 0, x: -60, scale: 0.96 }}
                 transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                className="w-full flex justify-center"
+                className="w-full flex justify-center touch-pan-y"
               >
           <div
             ref={cardRef}
@@ -206,11 +181,17 @@ export function BeyondTechSection({ data, chessData }: { data: ValoPlayerData; c
             ) : (
               <motion.div
                 key="chess"
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.2}
+                onDragEnd={(_, info) => {
+                  if (info.offset.x > 50) setActiveIdx((i) => Math.max(0, i - 1));
+                }}
                 initial={{ opacity: 0, x: 60, scale: 0.96 }}
                 animate={{ opacity: 1, x: 0, scale: 1 }}
                 exit={{ opacity: 0, x: -60, scale: 0.96 }}
                 transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                className="w-full flex justify-center"
+                className="w-full flex justify-center touch-pan-y"
               >
           <div
             ref={chessCardRef}
@@ -311,7 +292,7 @@ export function BeyondTechSection({ data, chessData }: { data: ValoPlayerData; c
                 aria-label="Next card"
                 className="w-full h-full flex items-center justify-start cursor-pointer group"
               >
-                <span className="w-14 h-14 rounded-full border border-white/5 bg-slate-950/25 backdrop-blur-md flex items-center justify-center text-xl text-white/40 group-hover:text-white/90 group-hover:border-white/20 group-hover:bg-slate-950/45 group-hover:scale-105 transition-all">
+                <span className="text-2xl text-white/35 group-hover:text-white/90 group-hover:translate-x-1 transition-all">
                   →
                 </span>
               </button>
@@ -334,6 +315,6 @@ export function BeyondTechSection({ data, chessData }: { data: ValoPlayerData; c
           ))}
         </div>
       </div>
-    </section>
+    </div>
   );
 }

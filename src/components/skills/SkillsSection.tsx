@@ -41,21 +41,10 @@ const SectionHeader = memo(function SectionHeader() {
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         className="flex items-center gap-4 mb-5 justify-center md:justify-start"
       >
-        <div className="h-px w-10 bg-primary/40" />
         <h2 className="text-xs font-mono text-primary/70 uppercase tracking-[0.25em]">
           Skills &amp; Technologies
         </h2>
       </motion.div>
-
-      <motion.h3
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-        className="text-3xl md:text-5xl font-medium tracking-tight text-foreground max-w-2xl leading-tight mb-4"
-      >
-        Technologies I use to design, build, deploy and improve software.
-      </motion.h3>
 
       <motion.div
         initial={{ scaleX: 0 }}
